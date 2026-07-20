@@ -1,0 +1,9 @@
+:root{
+    --primary : #3D9641;
+    --secondary: #0D2A21;
+    --text: #65666D;
+}
+.container{
+    width: 86%;
+    margin: auto;
+}
