@@ -14,10 +14,11 @@
 <div class="bg-(--primary) py-2">
     <div class="container flex items-center justify-between">
     <nav class="flex items-center gap-3">
-        <a class="text-white font-semibold" href="">Home</a>
-        <a class="text-white font-semibold" href="">Home</a>
-        <a class="text-white font-semibold" href="">Home</a>
-        <a class="text-white font-semibold" href="">Home</a>
+        <a class="text-white font-semibold" href="{{ route('home') }}">Home</a>
+        @foreach ($categories as $category)
+        <a class="text-white font-semibold" href="{{ route('home') }}">{{$category->title}}</a>
+
+        @endforeach
 
     </nav>
 

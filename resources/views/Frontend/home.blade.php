@@ -3,9 +3,9 @@
     <div class="container">
         <div>
           <h1 class="text-5xl font-bold my-3">
-            विश्वकपबाट फिफालाई १५ अर्ब डलर आम्दानी, सदस्य राष्ट्रलाई बढ्नेछ आर्थिक सहयोग
+          {{ $article->title }}
           </h1>
-          <img class="w-full" src="https://jawaaf.com/storage/01KXYZCN90DQXTN3P6CGCWCVV3.jpeg" alt="Worldcup">
+          <img class="w-full" src="{{ asset(Storage::url($article->image)) }}" alt="Worldcup">
         </div>
     </div>
 </section>
