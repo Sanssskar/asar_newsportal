@@ -4,9 +4,9 @@ namespace App\Filament\Resources\Articles\Schemas;
 
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
@@ -20,6 +20,9 @@ class ArticleForm
                     ->columns(2)
                     ->columnSpanFull()
                     ->schema([
+                        // Select::make('categories')
+                        // ->relationship('categories','title')
+                        // ,
                         TextInput::make('title')
                             ->required(),
                         TextInput::make('slug')
