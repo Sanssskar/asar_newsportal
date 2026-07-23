@@ -12,43 +12,40 @@
             </div>
         </div>
     </section>
-    @php
 
-    @endphp
     <section class="my-3">
         <div class="container">
-            <div>
-                <h2>मनोरञ्जन</h2>
-                <div class="grid grid-cols-3 gap-2">
-                    <div>
-                        <img src="https://jawaaf.com/storage/01KTGHAF22NKPA74FYAE27PCXH.jpg" alt="">
-                        <h3>‘पेन्सन पट्टा’ को विदेश प्रदर्शन अधिकार बिक्री</h3>
-                    </div>
-                    <div class="space-y-3">
-                        <div class="grid grid-cols-3 gap-1 hover:shadow-xl shadow-md">
-                            <img src="https://jawaaf.com/storage/01KXT4886BPGY6S69CXK2JD3ZF.jpeg" alt="">
-                            <div class="col-span-2">
-                                <h4>देशभर झण्डै ७० प्रतिशत धान रोपाइँ सम्पन्न</h4>
-                                <small><i class="fa-solid fa-calendar-days"></i> शनिबार, ०२ साउन २०८३</small>
-                            </div>
+            @foreach ($categories as $category)
+                @php
+                    $latest_article = $category->articles()->where('status', true)->first();
+                    $other_articles = $category->articles()->where('status', true)->skip(1)->take(6)->get();
+                @endphp
+                <div>
+                    <h2 class="text-(--primary) text-xl font-bold border-l-5 pl-2 border-l-(--primary)">
+                        {{ $category->title }}</h2>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <img src="{{ asset(Storage::url($latest_article->image)) }}"
+                                alt="{{ $latest_article->title }}Image">
+                            <h3 class="font-bold ">{{ $latest_article->title }}</h3>
                         </div>
-                           <div class="grid grid-cols-3 gap-1 hover:shadow-xl shadow-md">
-                            <img src="https://jawaaf.com/storage/01KXT4886BPGY6S69CXK2JD3ZF.jpeg" alt="">
-                            <div class="col-span-2">
-                                <h4>देशभर झण्डै ७० प्रतिशत धान रोपाइँ सम्पन्न</h4>
-                                <small><i class="fa-solid fa-calendar-days"></i> शनिबार, ०२ साउन २०८३</small>
-                            </div>
-                        </div>
-                           <div class="grid grid-cols-3 gap-1 hover:shadow-xl shadow-md">
-                            <img src="https://jawaaf.com/storage/01KXT4886BPGY6S69CXK2JD3ZF.jpeg" alt="">
-                            <div class="col-span-2">
-                                <h4>देशभर झण्डै ७० प्रतिशत धान रोपाइँ सम्पन्न</h4>
-                                <small><i class="fa-solid fa-calendar-days"></i> शनिबार, ०२ साउन २०८३</small>
-                            </div>
+                        <div class="space-y-3">
+                            @foreach ($other_articles as $article)
+                                <div class="grid grid-cols-3 gap-1 hover:shadow-xl shadow-md">
+                                    <img src="{{ asset(Storage::url($article->image)) }}"
+                                        alt="">
+                                    <div class="col-span-2">
+                                        <h4>{{$article->title}}</h4>
+                                        <small><i class="fa-solid fa-calendar-days"></i> {{$article->created_at}}</small>
+                                    </div>
+                                </div>
+                            @endforeach
+
+
                         </div>
                     </div>
                 </div>
-            </div>
+            @endforeach
         </div>
     </section>
 </x-frontend-layout>

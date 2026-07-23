@@ -20,9 +20,13 @@ class ArticleForm
                     ->columns(2)
                     ->columnSpanFull()
                     ->schema([
-                        // Select::make('categories')
-                        // ->relationship('categories','title')
-                        // ,
+                        Select::make('categories')
+                        ->label('Category Type')
+                        ->relationship('categories','title')
+                        ->preload()
+                        ->multiple()
+                        ->searchable()
+                        ,
                         TextInput::make('title')
                             ->required(),
                         TextInput::make('slug')

@@ -1,7 +1,7 @@
-<header class="mb-3">
+<header class="mb-3 sticky top-0 z-50 bg-white" >
     <div class="container">
         <div class="flex justify-between items-center">
-            <p class="text-6xl font-bold text-(--primary)">SanskarHub</p>
+            <img class="w-100" src="{{ asset('images/SanskarHub.png') }}" alt="SanskarHub Logo">
             <div>
                 <span class="text-(--text)">शुक्रबार, ०१ साउन २०८३</span>
                 <div class="h-1 bg-(--secondary) -skew-y-3"></div>
@@ -9,7 +9,7 @@
         </div>
     </div>
 
-</header>
+
 
 <div class="bg-(--primary) py-2">
     <div class="container flex items-center justify-between">
@@ -36,3 +36,4 @@
 </div>
 
 </div>
+</header>

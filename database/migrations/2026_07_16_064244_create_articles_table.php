@@ -16,13 +16,13 @@ return new class extends Migration
             $table->string('title');
             $table->string('slug');
             $table->string('image');
-            $table->text('description');    
+            $table->text('description');
             $table->string('author_name'); //255 words
             $table->boolean('status')->default(true);
             $table->string('meta_title');
             $table->text('meta_description');
             $table->string('meta_keywords');
-            $table->timestamps();
+            $table->timestamps(); //created at updated at
         });
     }
 
