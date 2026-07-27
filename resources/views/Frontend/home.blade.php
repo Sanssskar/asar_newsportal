@@ -36,7 +36,7 @@
                                         alt="">
                                     <div class="col-span-2">
                                         <h4>{{$article->title}}</h4>
-                                        <small><i class="fa-solid fa-calendar-days"></i> {{$article->created_at}}</small>
+                                        <small><i class="fa-solid fa-calendar-days"></i> {{ \Carbon\Carbon::parse($article->created_at)->format('l, jS F Y') }}</small>
                                     </div>
                                 </div>
                             @endforeach

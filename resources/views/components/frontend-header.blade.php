@@ -3,7 +3,7 @@
         <div class="flex justify-between items-center">
             <img class="w-100" src="{{ asset('images/SanskarHub.png') }}" alt="SanskarHub Logo">
             <div>
-                <span class="text-(--text)">शुक्रबार, ०१ साउन २०८३</span>
+                <span class="text-(--text)">{{ \Carbon\Carbon::parse(now())->format('l, jS F Y') }}</span>
                 <div class="h-1 bg-(--secondary) -skew-y-3"></div>
             </div>
         </div>
@@ -16,7 +16,7 @@
     <nav class="flex items-center gap-3">
         <a class="text-white font-semibold" href="{{ route('home') }}">Home</a>
         @foreach ($categories as $category)
-        <a class="text-white font-semibold" href="{{ route('home') }}">{{$category->title}}</a>
+        <a class="text-white font-semibold" href="{{ route('category',$category->slug) }}">{{$category->title}}</a>
 
         @endforeach
 
